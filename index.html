@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Котики — простой сайт</title>
+  <style>
+    :root{
+      --bg:#0f1220;
+      --card:#171a2b;
+      --text:#e9ecf5;
+      --muted:#b9c0d9;
+      --accent:#ff7ab6;
+      --accent-2:#7af0ff;
+      --ok:#9cff6d;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 500px at 80% -10%, #1b1f35 0%, var(--bg) 55%), var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Fira Sans",Arial,sans-serif;}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;border-radius:12px}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+    header{
+      position:sticky;top:0;background:rgba(15,18,32,.7);backdrop-filter:saturate(120%) blur(8px);
+      border-bottom:1px solid #22263e; z-index:10;
+    }
+    nav{display:flex;align-items:center;gap:16px;min-height:56px}
+    nav .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .cat-logo{
+      width:28px;height:28px;border-radius:8px;background:
+        conic-gradient(from 180deg, var(--accent), var(--accent-2), var(--ok), var(--accent) 360deg);
+      display:grid;place-items:center;color:#111;font-size:16px;
+      box-shadow:0 0 0 1px #2a2e47, 0 6px 16px rgba(0,0,0,.35);
+    }
+    nav .links{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+    nav .links a{padding:8px 10px;border-radius:8px}
+    nav .links a:hover{background:#202542}
+    .hero{padding:68px 0 32px;border-bottom:1px solid #22263e}
+    .hero h1{font-size:40px;line-height:1.1;margin:0 0 12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:var(--muted);max-width:720px;margin:0}
+    .cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      padding:10px 14px;border-radius:10px;border:1px solid #2a2e47;background:#1a1d30;color:var(--text);
+      box-shadow:0 2px 10px rgba(0,0,0,.25);font-weight:600
+    }
+    .btn.primary{background:linear-gradient(90deg,#232848,#2d3156);border-color:#32365a}
+    .btn:hover{transform:translateY(-1px);transition:.15s ease}
+    section{padding:36px 0;border-bottom:1px solid #22263e}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{
+      grid-column:span 12;background:var(--card);border:1px solid #2a2e47;border-radius:16px;padding:16px;
+      box-shadow:0 8px 24px rgba(0,0,0,.25)
+    }
+    @media(min-width:700px){
+      .card.sm-6{grid-column:span 6}
+      .card.sm-4{grid-column:span 4}
+      .card.sm-3{grid-column:span 3}
+    }
+    .card h3{margin:0 0 8px;font-size:20px}
+    .card p{margin:0;color:var(--muted)}
+    .fact{display:flex;gap:12px;align-items:flex-start}
+    .badge{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:#202542;display:grid;place-items:center}
+    .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+    .photo{grid-column:span 12;border-radius:14px;overflow:hidden;border:1px solid #2a2e47}
+    @media(min-width:700px){
+      .photo.sm-6{grid-column:span 6}
+      .photo.sm-4{grid-column:span 4}
+    }
+    figcaption{padding:10px 12px;background:#171a2b;color:var(--muted);font-size:14px}
+    footer{padding:40px 0;color:var(--muted)}
+    .tip{border-left:3px solid var(--accent-2);padding:10px 12px;background:#14182a;border-radius:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand">
+          <div class="cat-logo">🐱</div>
+          <span>Котики</span>
+        </div>
+        <div class="links">
+          <a href="#why">Почему</a>
+          <a href="#breeds">Породы</a>
+          <a href="#gallery">Галерея</a>
+          <a href="#care">Уход</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Котики — самая мягкая радость</h1>
+        <p>
+          Этот простой сайт в одном файле показывает, за что мы любим котов, какие бывают породы,
+          и как заботиться о пушистом друге.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#gallery">Смотреть котиков</a>
+          <a class="btn" href="#care">Как ухаживать</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <div class="grid">
+          <article class="card sm-6">
+            <h3>Почему мы любим котиков</h3>
+            <p>Коты дарят спокойствие, смешные моменты и ощущение домашнего уюта. Они независимы, но умеют быть очень ласковыми.</p>
+            <div style="height:12px"></div>
+            <div class="fact">
+              <div class="badge">💤</div>
+              <div>
+                <strong>Мурчание успокаивает:</strong>
+                <p>Ритмичное мурчание помогает расслабиться и снизить стресс после долгого дня.</p>
+              </div>
+            </div>
+            <div style="height:8px"></div>
+            <div class="fact">
+              <div class="badge">🎯</div>
+              <div>
+                <strong>Игра и охота:</strong>
+                <p>Кошки любят охотиться за игрушками — это поддерживает их здоровье и поднимает настроение владельцу.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card sm-6">
+            <h3>Интересные факты</h3>
+            <ul style="margin:0 0 0 18px">
+              <li>Кошки спят до 12–16 часов в сутки — настоящие эксперты по отдыху.</li>
+              <li>Каждая кошка уникальна: характер, любимые игрушки и предпочтения отличаются.</li>
+              <li>Дом с котом часто ощущается теплее и живее — даже если он просто дремлет на подоконнике.</li>
+            </ul>
+            <div style="height:10px"></div>
+            <div class="tip">Совет: каждый день уделяйте 10–15 минут активной игре — это укрепляет связь и здоровье кота.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="breeds">
+      <div class="wrap">
+        <h2 style="margin:0 0 16px">Популярные породы</h2>
+        <div class="grid">
+          <article class="card sm-4">
+            <h3>Британская короткошерстная</h3>
+            <p>Спокойная, плюшевая и дружелюбная. Идеальна для размеренной жизни дома.</p>
+          </article>
+          <article class="card sm-4">
+            <h3>Мейн-кун</h3>
+            <p>Крупные «добряки» с кисточками на ушах. Очень общительные и умные.</p>
+          </article>
+          <article class="card sm-4">
+            <h3>Сфинкс</h3>
+            <p>Безшёрстные, тёплые и ласковые. Требуют регулярного ухода за кожей.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <h2 style="margin:0 0 16px">Галерея котиков</h2>
+        <div class="gallery">
+          <figure class="photo sm-6">
+            <img src="https://placekitten.com/800/520" alt="Серый котёнок смотрит в камеру" />
+            <figcaption>Любопытный взгляд</figcaption>
+          </figure>
+          <figure class="photo sm-6">
+            <img src="https://placekitten.com/801/520" alt="Котик дремлет на пледе" />
+            <figcaption>Сладкий сон</figcaption>
+          </figure>
+          <figure class="photo sm-4">
+            <img src="https://placekitten.com/600/480" alt="Полосатый котик в профиль" />
+            <figcaption>Профиль тигрёнка</figcaption>
+          </figure>
+          <figure class="photo sm-4">
+            <img src="https://placekitten.com/601/480" alt="Котик играет с клубком" />
+            <figcaption>Игра с клубком</figcaption>
+          </figure>
+          <figure class="photo sm-4">
+            <img src="https://placekitten.com/602/480" alt="Котёнок на подоконнике" />
+            <figcaption>Утро на солнце</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="care">
+      <div class="wrap">
+        <h2 style="margin:0 0 16px">Уход за котиком</h2>
+        <div class="grid">
+          <article class="card sm-6">
+            <h3>Питание</h3>
+            <p>Выбирайте качественный корм по возрасту и потребностям. Свежая вода должна быть всегда доступна.</p>
+          </article>
+          <article class="card sm-6">
+            <h3>Здоровье</h3>
+            <p>Регулярно играйте, поддерживайте активность и посещайте ветеринара для плановых осмотров.</p>
+          </article>
+          <article class="card sm-6">
+            <h3>Гигиена</h3>
+            <p>Расчесывайте шерсть, следите за когтями и чистотой лотка. Для безшёрстных — уход за кожей.</p>
+          </article>
+          <article class="card sm-6">
+            <h3>Комфорт</h3>
+            <p>Обустройте место для сна, используйте когтеточки и давайте безопасные игрушки.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="grid">
+        <div class="card">
+          <h3 style="margin:0 0 6px">Спасибо, что любите котиков</h3>
+          <p>Этот сайт — один HTML-файл с встроенным CSS. Можете сохранить страницу и открыть её локально.</p>
+        </div>
+      </div>
+      <p style="margin-top:12px">Сделано с любовью к пушистым ✿</p>
+    </div>
+  </footer>
+</body>
+</html>
